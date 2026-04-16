@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitPass — Full-Stack Engineering Case Study</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1a1a2e;line-height:1.7;background:#fff;max-width:780px;margin:0 auto;padding:60px 40px}
+h1{font-size:36px;font-weight:800;letter-spacing:-1.5px;margin-bottom:8px}
+h2{font-size:22px;font-weight:700;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #FF6B35;letter-spacing:-0.5px}
+h3{font-size:17px;font-weight:700;margin-top:28px;margin-bottom:10px}
+p{margin-bottom:14px;font-size:15px}
+ul,ol{margin-bottom:14px;padding-left:24px;font-size:15px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code{font-family:'SF Mono','Fira Code',monospace;font-size:13px;background:#f4f0ec;padding:2px 6px;border-radius:4px}
+pre{background:#0a0a0a;color:#f5f5f0;padding:20px 24px;border-radius:12px;font-size:13px;line-height:1.6;overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;color:inherit}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #e8e4e0}
+th{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:#666;background:#faf8f6}
+.accent{color:#FF6B35}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.badge-orange{background:#fff4ed;color:#FF6B35}
+.badge-gray{background:#f4f4f4;color:#666}
+.cover{text-align:center;padding:80px 0 60px;border-bottom:3px solid #FF6B35;margin-bottom:48px}
+.cover h1{font-size:44px;letter-spacing:-2px}
+.cover .sub{font-size:18px;color:#666;margin-top:12px}
+.cover .meta{margin-top:24px;font-size:14px;color:#999}
+.cover .meta span{display:inline-block;margin:0 12px}
+.callout{background:#fff4ed;border-left:4px solid #FF6B35;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;font-size:14px}
+.callout strong{color:#FF6B35}
+.warning{background:#fef2f2;border-left:4px solid #ef4444;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;font-size:14px}
+.warning strong{color:#ef4444}
+.green{background:#f0fdf4;border-left:4px solid #10b981;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;font-size:14px}
+.green strong{color:#10b981}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid2 .card{padding:20px;border:1px solid #e8e4e0;border-radius:12px}
+.card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.card p{font-size:13px;color:#666;margin-bottom:0}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding:6px 0;font-size:14px;display:flex;align-items:flex-start;gap:8px}
+.checklist li::before{content:'☐';flex-shrink:0;font-size:14px}
+hr{border:none;border-top:1px solid #e8e4e0;margin:40px 0}
+.page-break{page-break-before:always}
+@media print{
+  body{padding:40px 30px;max-width:100%}
+  .page-break{page-break-before:always}
+  pre{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <p><span class="badge badge-orange">TAKE-HOME ASSIGNMENT</span></p>
+  <h1>FitPass</h1>
+  <p class="sub">Gym Membership & Rewards Platform</p>
+  <p class="meta">
+    <span>Full-Stack Engineering</span> &middot;
+    <span>48-Hour Deadline</span> &middot;
+    <span>Loyaltea Hiring 2026</span>
+  </p>
+</div>
+
+<!-- OVERVIEW -->
+<h2>1. Overview</h2>
+<p>FitPass is a digital gym membership and rewards platform. Gym owners create reward programs. Members check in at the gym, earn streak bonuses, and redeem perks &mdash; all tracked through a web dashboard and a staff check-in interface.</p>
+<p>You are building the <strong>MVP</strong> of FitPass from scratch.</p>
+
+<div class="callout">
+  <strong>Time:</strong> 48 hours from the moment you receive this. <strong>AI:</strong> Encouraged, but you must disclose where and how (see Section 9).
+</div>
+
+<h3>Tech Stack (Mandatory)</h3>
+<table>
+  <tr><th>Layer</th><th>Tool</th></tr>
+  <tr><td>Framework</td><td>Next.js App Router (latest)</td></tr>
+  <tr><td>Database</td><td>Supabase (free tier)</td></tr>
+  <tr><td>Styling</td><td>Tailwind CSS</td></tr>
+  <tr><td>Language</td><td>TypeScript (no <code>any</code>)</td></tr>
+  <tr><td>Auth</td><td>Supabase Auth (email/password)</td></tr>
+  <tr><td>Deploy</td><td>Vercel (free tier)</td></tr>
+</table>
+
+<!-- DOMAIN -->
+<h2>2. Domain Model</h2>
+
+<h3>Three User Types</h3>
+<table>
+  <tr><th>User</th><th>Role</th></tr>
+  <tr><td><strong>Gym Owner</strong></td><td>Creates programs, views analytics, manages staff</td></tr>
+  <tr><td><strong>Staff</strong></td><td>Checks members in at front desk via phone lookup</td></tr>
+  <tr><td><strong>Member</strong></td><td>Checks in, tracks streak, redeems rewards</td></tr>
+</table>
+
+<h3>Reward Program Rules</h3>
+<ul>
+  <li><strong>Check-in goal:</strong> Number of check-ins to earn a reward (e.g., 20 check-ins = 1 free PT session)</li>
+  <li><strong>Streak bonus:</strong> Consecutive-day check-ins earn bonus progress (e.g., 7-day streak = 2x credit on day 7)</li>
+  <li><strong>Expiry:</strong> If a member doesn't check in for N days, progress resets to zero</li>
+</ul>
+
+<h3>Identity Model</h3>
+<ul>
+  <li>Members identified by <strong>phone number</strong> (globally unique)</li>
+  <li>A member can enroll at multiple gyms</li>
+  <li>Gym owners <strong>never</strong> see another gym's data</li>
+</ul>
+
+<h3>Transaction Model</h3>
+<div class="warning">
+  <strong>Critical:</strong> Transactions are immutable. Never <code>UPDATE</code> or <code>DELETE</code> a check-in row. Corrections go as new rows with negative values. Balances are the source of truth &mdash; never computed from transaction sums.
+</div>
+
+<h3>Streak Logic</h3>
+<ul>
+  <li>Streak = count of consecutive calendar days with &ge;1 check-in</li>
+  <li>Skip a day &rarr; streak resets to 1</li>
+  <li>Multiple check-ins on same day = one streak day</li>
+  <li>Streak bonus: on configured milestone days, check-in credit doubles</li>
+  <li>Streak tracked on balance row, not computed from transactions</li>
+</ul>
+
+<!-- WHAT TO BUILD -->
+<div class="page-break"></div>
+<h2>3. What to Build</h2>
+
+<h3>3A. Database Schema</h3>
+<p>Design from scratch. Write as <code>migrations/001_schema.sql</code>.</p>
+
+<table>
+  <tr><th>Table</th><th>Purpose</th></tr>
+  <tr><td><code>gyms</code></td><td>Tenant &mdash; gym owner profile</td></tr>
+  <tr><td><code>reward_programs</code></td><td>Program config (goal, streak rules, expiry)</td></tr>
+  <tr><td><code>members</code></td><td>Global identity (phone unique)</td></tr>
+  <tr><td><code>enrollments</code></td><td>Member &harr; Program (scoped to gym)</td></tr>
+  <tr><td><code>checkin_balances</code></td><td>Source of truth: count, streak, last check-in</td></tr>
+  <tr><td><code>checkin_transactions</code></td><td>Immutable log of every check-in</td></tr>
+  <tr><td><code>redemptions</code></td><td>Reward redemption records</td></tr>
+</table>
+
+<p>Schema rules:</p>
+<ul>
+  <li>Every tenant table has <code>gym_id</code></li>
+  <li>RLS enabled on every table</li>
+  <li>All IDs are <code>UUID DEFAULT gen_random_uuid()</code></li>
+  <li>All timestamps are <code>TIMESTAMPTZ DEFAULT now()</code></li>
+  <li>Foreign keys with correct CASCADE rules</li>
+  <li>Indexes on frequently queried columns</li>
+</ul>
+
+<p><strong>Also write an RPC function</strong> for atomic check-in:</p>
+<pre><code>CREATE OR REPLACE FUNCTION perform_checkin(
+  p_enrollment_id UUID,
+  p_gym_id UUID,
+  p_staff_id UUID DEFAULT NULL
+) RETURNS JSON AS $$
+  -- 1. Insert checkin_transaction (immutable)
+  -- 2. Update checkin_balances atomically
+  -- 3. Apply streak logic + bonus
+  -- 4. Return { newCount, streak, rewardReady }
+$$ LANGUAGE plpgsql SECURITY DEFINER;</code></pre>
+
+<h3>3B. Gym Owner Dashboard</h3>
+<p><span class="badge badge-gray">AUTH REQUIRED</span></p>
+
+<p><strong>Programs page</strong> (<code>/dashboard/programs</code>):</p>
+<ul>
+  <li>List programs: name, goal, member count, members close to reward</li>
+  <li>Create program form: name, goal, streak config, expiry, reward description</li>
+</ul>
+
+<p><strong>Members page</strong> (<code>/dashboard/members</code>):</p>
+<ul>
+  <li>Paginated table: Name, Phone (masked), Program, Progress bar, Last Check-in, Streak</li>
+  <li>Sortable by last check-in</li>
+  <li>Click row &rarr; member drawer with: history (last 20), streak, progress, "Award Check-in" + "Redeem Reward" buttons</li>
+</ul>
+
+<h3>3C. Staff Check-in Interface</h3>
+<p><span class="badge badge-gray">AUTH REQUIRED</span></p>
+
+<p>Route: <code>/staff</code></p>
+<ul>
+  <li>Phone input with <strong>live typeahead</strong> (300ms debounce, dropdown results)</li>
+  <li>Select result &rarr; member card with progress + streak</li>
+  <li>"Check In" button calls <code>perform_checkin</code> RPC</li>
+  <li>Immediate UI update with new count + streak</li>
+  <li>Mobile-optimised</li>
+</ul>
+
+<h3>3D. Member Public Page</h3>
+<p><span class="badge badge-gray">NO AUTH</span></p>
+
+<p>Route: <code>/member/[enrollmentId]</code></p>
+<ul>
+  <li>Member name, gym name, progress bar or stamp grid</li>
+  <li>Current streak, reward status</li>
+  <li>Last 5 check-in dates</li>
+  <li>Mobile-first, dark mode, polished design</li>
+</ul>
+
+<!-- TECHNICAL -->
+<div class="page-break"></div>
+<h2>4. Technical Requirements</h2>
+
+<table>
+  <tr><th>Rule</th><th>Detail</th></tr>
+  <tr><td>Server Components</td><td>Use for initial data fetch. <code>'use client'</code> only for interactive parts.</td></tr>
+  <tr><td>API Routes</td><td>For mutations needing server validation.</td></tr>
+  <tr><td>Atomic check-in</td><td>Must use Supabase RPC, not separate API calls.</td></tr>
+  <tr><td>No <code>SELECT *</code></td><td>Always specify exact columns.</td></tr>
+  <tr><td>No N+1 queries</td><td>Batch queries. Never query inside a <code>.map()</code> loop.</td></tr>
+  <tr><td>Error handling</td><td>Validate at boundaries. Show user-friendly errors.</td></tr>
+  <tr><td>Loading states</td><td>Every async op needs a loading indicator.</td></tr>
+  <tr><td>Empty states</td><td>Every list needs a "nothing here yet" state.</td></tr>
+</table>
+
+<!-- EVALUATION -->
+<h2>5. Evaluation Criteria</h2>
+<p>Four axes, weighted equally at 25% each:</p>
+
+<div class="grid2">
+  <div class="card">
+    <h4 class="accent">Frontend Polish</h4>
+    <p>Reusable components. Responsive. Dark mode. Loading/empty/error states. Consistent spacing &amp; typography.</p>
+  </div>
+  <div class="card">
+    <h4 class="accent">Backend Correctness</h4>
+    <p>Schema design. RLS enforcement. Atomic RPC. Immutable transactions. Balance as source of truth.</p>
+  </div>
+  <div class="card">
+    <h4 class="accent">Full-Stack Integration</h4>
+    <p>Server &rarr; client data flow. Typeahead UX. Check-in flow end-to-end. Error propagation.</p>
+  </div>
+  <div class="card">
+    <h4 class="accent">Code Quality &amp; Taste</h4>
+    <p>File structure. Naming. Right level of abstraction. Git hygiene. Real TypeScript usage.</p>
+  </div>
+</div>
+
+<!-- SCOPE PRIORITY -->
+<h2>6. Scope Priority</h2>
+<div class="green">
+  <strong>Quality over quantity.</strong> A well-built subset beats a sloppy everything.
+</div>
+<p>If you need to cut scope, cut in this order (first to go &rarr; last to go):</p>
+<ol>
+  <li>Stretch goals</li>
+  <li>Staff check-in page</li>
+  <li>Member public page</li>
+  <li><strong>Never cut:</strong> Schema + RPC + Dashboard</li>
+</ol>
+
+<!-- STRETCH -->
+<h2>7. Stretch Goals (Optional)</h2>
+<ul>
+  <li>Streak calendar view (GitHub-style contribution grid)</li>
+  <li>Rate limiting (max 1 check-in per member per hour)</li>
+  <li>CSV export for gym owner</li>
+  <li>Realtime member page (Supabase Realtime)</li>
+  <li>Reversal flow (negative transaction + balance decrement)</li>
+</ul>
+
+<!-- AI POLICY -->
+<div class="page-break"></div>
+<h2>8. AI Usage Policy</h2>
+<p>We use AI daily in our work. We expect you to use it too. <strong>But we're hiring you, not the AI.</strong></p>
+
+<div class="callout">
+  <strong>Required:</strong> Create an <code>AI_DISCLOSURE.md</code> in your repo root.
+</div>
+
+<p>Your disclosure must include:</p>
+<ol>
+  <li><strong>Which tools</strong> &mdash; every AI tool used (Copilot, ChatGPT, Claude, v0, Cursor, etc.)</li>
+  <li><strong>Where you used them</strong> &mdash; specific per feature/file, not vague</li>
+  <li><strong>Where AI got it wrong</strong> &mdash; what you had to fix (this is the most valuable section)</li>
+  <li><strong>What you wrote without AI</strong> &mdash; which parts are purely yours</li>
+</ol>
+
+<p><strong>How this affects scoring:</strong></p>
+<table>
+  <tr><th>Behaviour</th><th>Signal</th></tr>
+  <tr><td>Honest disclosure + good judgment on output</td><td style="color:#10b981"><strong>Positive</strong></td></tr>
+  <tr><td>No AI_DISCLOSURE.md file</td><td style="color:#ef4444"><strong>Red flag</strong></td></tr>
+  <tr><td>Claims zero AI usage</td><td style="color:#ef4444"><strong>We will verify and won't believe it</strong></td></tr>
+  <tr><td>Used AI but can't explain the code</td><td style="color:#ef4444"><strong>Disqualifying</strong></td></tr>
+</table>
+
+<!-- SUBMISSION -->
+<h2>9. Submission Checklist</h2>
+<ul class="checklist">
+  <li>Private GitHub repo with <code>arnav-bit</code> invited as collaborator</li>
+  <li><code>README.md</code> with setup instructions + design decisions + what you'd do differently</li>
+  <li><code>AI_DISCLOSURE.md</code> &mdash; detailed and honest (required)</li>
+  <li><code>migrations/001_schema.sql</code> with schema + RPC function</li>
+  <li>Deployed to Vercel &mdash; live URL in your README</li>
+  <li>Multiple meaningful git commits (not one giant commit)</li>
+  <li>Submitted within 48 hours of receiving this</li>
+</ul>
+
+<hr>
+
+<h2>10. Questions?</h2>
+<p>Email <strong>arnav@loyaltea.in</strong>. We respond fast.</p>
+<p>Asking clarifying questions is a <strong>positive signal</strong>. Guessing wrong is not.</p>
+<p style="margin-top:32px;font-size:18px;font-weight:700;color:#FF6B35;">Good luck. We're excited to see what you build.</p>
+
+<hr>
+<p style="text-align:center;font-size:12px;color:#999;margin-top:32px;">&copy; 2026 Loyaltea &middot; Confidential &mdash; do not redistribute</p>
+
+</body>
+</html>
